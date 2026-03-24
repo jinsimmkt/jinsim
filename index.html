@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>계산기</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="phone-frame">
+        <div class="status-bar">
+            <span class="time">9:41</span>
+            <div class="status-icons">
+                <span class="icon">📶</span>
+                <span class="icon">📡</span>
+                <span class="icon">🔋</span>
+            </div>
+        </div>
+
+        <div class="calculator-container">
+            <div class="mode-toggle">
+                <button class="mode-btn standard-btn active" data-mode="standard">표준</button>
+                <button class="mode-btn scientific-btn" data-mode="scientific">공학</button>
+            </div>
+
+            <div class="display">
+                <input type="text" id="display" class="display-input" readonly value="0">
+                <div class="display-secondary" id="history"></div>
+            </div>
+
+            <!-- 표준 계산기 -->
+            <div class="buttons standard-buttons" id="standard-buttons">
+                <button class="btn function-btn" data-func="clear">AC</button>
+                <button class="btn function-btn" data-func="toggle-sign">+/-</button>
+                <button class="btn function-btn" data-func="percent">%</button>
+                <button class="btn operator-btn" data-op="/">÷</button>
+
+                <button class="btn num-btn" data-num="7">7</button>
+                <button class="btn num-btn" data-num="8">8</button>
+                <button class="btn num-btn" data-num="9">9</button>
+                <button class="btn operator-btn" data-op="*">×</button>
+
+                <button class="btn num-btn" data-num="4">4</button>
+                <button class="btn num-btn" data-num="5">5</button>
+                <button class="btn num-btn" data-num="6">6</button>
+                <button class="btn operator-btn" data-op="-">-</button>
+
+                <button class="btn num-btn" data-num="1">1</button>
+                <button class="btn num-btn" data-num="2">2</button>
+                <button class="btn num-btn" data-num="3">3</button>
+                <button class="btn operator-btn" data-op="+">+</button>
+
+                <button class="btn num-btn zero-btn" data-num="0">0</button>
+                <button class="btn num-btn" data-num=".">.</button>
+                <button class="btn equals-btn" data-func="equals">=</button>
+            </div>
+
+            <!-- 공학용 계산기 -->
+            <div class="buttons scientific-buttons" id="scientific-buttons" style="display: none;">
+                <button class="btn function-btn" data-func="clear">C</button>
+                <button class="btn function-btn" data-func="backspace">⌫</button>
+                <button class="btn function-btn" data-func="toggle-sign">±</button>
+                <button class="btn operator-btn" data-op="/">÷</button>
+
+                <button class="btn sci-func-btn" data-func="sin">sin</button>
+                <button class="btn sci-func-btn" data-func="cos">cos</button>
+                <button class="btn sci-func-btn" data-func="tan">tan</button>
+                <button class="btn operator-btn" data-op="*">×</button>
+
+                <button class="btn sci-func-btn" data-func="asin">sin⁻¹</button>
+                <button class="btn sci-func-btn" data-func="acos">cos⁻¹</button>
+                <button class="btn sci-func-btn" data-func="atan">tan⁻¹</button>
+                <button class="btn operator-btn" data-op="-">-</button>
+
+                <button class="btn sci-func-btn" data-func="sqrt">√</button>
+                <button class="btn sci-func-btn" data-func="cbrt">∛</button>
+                <button class="btn sci-func-btn" data-func="pow">x^y</button>
+                <button class="btn operator-btn" data-op="+">+</button>
+
+                <button class="btn sci-func-btn" data-func="log">log</button>
+                <button class="btn sci-func-btn" data-func="ln">ln</button>
+                <button class="btn sci-func-btn" data-func="factorial">n!</button>
+                <button class="btn equals-btn" data-func="equals">=</button>
+
+                <button class="btn num-btn" data-num="7">7</button>
+                <button class="btn num-btn" data-num="8">8</button>
+                <button class="btn num-btn" data-num="9">9</button>
+                <button class="btn sci-func-btn" data-func="reciprocal">1/x</button>
+
+                <button class="btn num-btn" data-num="4">4</button>
+                <button class="btn num-btn" data-num="5">5</button>
+                <button class="btn num-btn" data-num="6">6</button>
+                <button class="btn sci-func-btn" data-func="pi">π</button>
+
+                <button class="btn num-btn" data-num="1">1</button>
+                <button class="btn num-btn" data-num="2">2</button>
+                <button class="btn num-btn" data-num="3">3</button>
+                <button class="btn sci-func-btn" data-func="e">e</button>
+
+                <button class="btn num-btn zero-btn" data-num="0">0</button>
+                <button class="btn num-btn" data-num=".">.</button>
+                <button class="btn sci-func-btn" data-func="exp">eˣ</button>
+                <button class="btn sci-func-btn" data-func="exp10">10ˣ</button>
+            </div>
+        </div>
+
+        <div class="home-indicator"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
