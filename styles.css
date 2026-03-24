@@ -2,11 +2,12 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
 }
 
 body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', sans-serif;
+    background: #1a1a2e;
     min-height: 100vh;
     display: flex;
     justify-content: center;
@@ -14,233 +15,333 @@ body {
     padding: 20px;
 }
 
+/* ── 아이폰 프레임 ── */
 .phone-frame {
-    width: 390px;
+    width: 393px;
+    height: 852px;
     max-width: 100%;
+    max-height: 95vh;
     background: #000;
-    border-radius: 40px;
+    border-radius: 47px;
     overflow: hidden;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    box-shadow:
+        0 0 0 3px #1a1a1a,
+        0 0 0 6px #333,
+        0 30px 80px rgba(0, 0, 0, 0.6);
     display: flex;
     flex-direction: column;
+    position: relative;
 }
 
+/* ── 노치 ── */
+.notch {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 126px;
+    height: 34px;
+    background: #000;
+    border-radius: 0 0 20px 20px;
+    z-index: 10;
+}
+
+/* ── 상태바 ── */
 .status-bar {
     background: #000;
     color: #fff;
-    padding: 8px 20px;
-    font-size: 12px;
+    padding: 16px 28px 0;
+    font-size: 15px;
+    font-weight: 600;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding-top: 14px;
+    height: 54px;
+    flex-shrink: 0;
+    z-index: 5;
 }
 
-.status-bar .time {
-    font-weight: 600;
-    font-size: 14px;
+.time {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
 }
 
 .status-icons {
     display: flex;
-    gap: 4px;
-    font-size: 10px;
+    align-items: center;
+    gap: 6px;
 }
 
+.status-icon {
+    display: block;
+}
+
+.status-icon.battery {
+    width: 27px;
+}
+
+/* ── 계산기 컨테이너 ── */
 .calculator-container {
     flex: 1;
     background: #000;
-    padding: 20px;
     display: flex;
     flex-direction: column;
-    gap: 15px;
-}
-
-.mode-toggle {
-    display: flex;
-    gap: 10px;
-    background: #1c1c1e;
-    padding: 4px;
-    border-radius: 8px;
-}
-
-.mode-btn {
-    flex: 1;
-    padding: 8px;
-    border: none;
-    background: transparent;
-    color: #fff;
-    border-radius: 6px;
-    font-size: 13px;
-    font-weight: 500;
-    cursor: pointer;
+    justify-content: flex-end;
+    padding: 0 16px 10px;
+    overflow: hidden;
     transition: all 0.3s ease;
 }
 
-.mode-btn.active {
-    background: #5a5a5c;
-}
-
-.mode-btn:active:not(.active) {
-    opacity: 0.7;
-}
-
+/* ── 디스플레이 ── */
 .display {
-    background: #000;
-    border-radius: 12px;
-    padding: 20px;
+    padding: 0 10px 16px;
     text-align: right;
-    margin-bottom: 10px;
+    flex-shrink: 0;
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
 }
 
-.display-input {
-    width: 100%;
-    background: transparent;
-    border: none;
-    color: #fff;
-    font-size: 48px;
+.display-history {
+    color: #636366;
+    font-size: 22px;
     font-weight: 300;
-    text-align: right;
-    outline: none;
-    word-wrap: break-word;
-    overflow-wrap: break-word;
+    min-height: 30px;
+    line-height: 30px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
-.display-input::selection {
-    background: transparent;
+.display-value {
+    color: #fff;
+    font-size: 80px;
+    font-weight: 300;
+    line-height: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition: font-size 0.15s ease;
+    min-height: 80px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
 }
 
-.display-secondary {
-    color: #8e8e93;
-    font-size: 14px;
-    margin-top: 8px;
-    min-height: 20px;
-}
+.display-value.shrink-1 { font-size: 62px; min-height: 62px; }
+.display-value.shrink-2 { font-size: 48px; min-height: 48px; }
+.display-value.shrink-3 { font-size: 38px; min-height: 38px; }
 
+/* ── 버튼 그리드 ── */
 .buttons {
     display: grid;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.standard-buttons {
     grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
-    flex: 1;
 }
 
 .scientific-buttons {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
 }
 
+.hidden {
+    display: none !important;
+}
+
+/* ── 버튼 공통 ── */
 .btn {
-    padding: 16px;
     border: none;
-    border-radius: 10px;
-    font-size: 18px;
-    font-weight: 500;
+    border-radius: 50%;
+    font-size: 28px;
+    font-weight: 400;
     cursor: pointer;
-    transition: all 0.15s ease;
-    touch-action: manipulation;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1;
+    transition: filter 0.1s ease;
     -webkit-user-select: none;
     user-select: none;
+    position: relative;
+    overflow: hidden;
 }
 
-.btn:active {
-    transform: scale(0.95);
-    opacity: 0.8;
+.btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0);
+    transition: background 0.1s ease;
+    border-radius: inherit;
 }
 
-.num-btn {
+.btn:active::after {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* 숫자 */
+.btn.num {
     background: #333336;
     color: #fff;
 }
 
-.num-btn:hover:not(:active) {
-    background: #3a3a3d;
+/* 0 버튼 */
+.btn.zero {
+    grid-column: span 2;
+    border-radius: 999px;
+    aspect-ratio: auto;
+    justify-content: flex-start;
+    padding-left: 28px;
 }
 
-.operator-btn {
-    background: #ff9500;
+/* 연산자 */
+.btn.op {
+    background: #ff9f0a;
     color: #fff;
-    font-size: 20px;
+    font-size: 34px;
 }
 
-.operator-btn:hover:not(:active) {
-    background: #ffb143;
+.btn.op.active {
+    background: #fff;
+    color: #ff9f0a;
 }
 
-.function-btn {
-    background: #a6a6a6;
+/* 기능 (AC, +/-, %) */
+.btn.func {
+    background: #a5a5a5;
     color: #000;
-    font-weight: 600;
+    font-size: 22px;
+    font-weight: 500;
+}
+
+/* 등호 */
+.btn[data-action="equals"] {
+    font-size: 34px;
+}
+
+/* ── 공학용 버튼 ── */
+.scientific-buttons .btn.sci {
+    background: #333336;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 400;
+    border-radius: 8px;
+    aspect-ratio: auto;
+    padding: 10px 2px;
+    min-height: 36px;
+}
+
+.scientific-buttons .btn.sci.active-2nd {
+    background: #505052;
+    color: #ff9f0a;
+}
+
+.scientific-buttons .btn.sci.angle-mode {
+    color: #ff9f0a;
+}
+
+.scientific-buttons .btn.sci sup,
+.scientific-buttons .btn.sci sub {
+    font-size: 0.7em;
+}
+
+.scientific-buttons .btn.num {
+    border-radius: 8px;
+    aspect-ratio: auto;
+    padding: 14px 2px;
+    font-size: 22px;
+}
+
+.scientific-buttons .btn.zero {
+    border-radius: 8px;
+    padding-left: 14px;
+}
+
+.scientific-buttons .btn.func {
+    border-radius: 8px;
+    aspect-ratio: auto;
+    padding: 14px 2px;
     font-size: 16px;
 }
 
-.function-btn:hover:not(:active) {
-    background: #b8b8b8;
+.scientific-buttons .btn.op {
+    border-radius: 8px;
+    aspect-ratio: auto;
+    padding: 14px 2px;
+    font-size: 22px;
 }
 
-.sci-func-btn {
-    background: #505052;
-    color: #fff;
-    font-size: 14px;
+/* 공학용 모드 디스플레이 축소 */
+.calculator-container.scientific-mode .display-value {
+    font-size: 52px;
+    min-height: 52px;
 }
+.calculator-container.scientific-mode .display-value.shrink-1 { font-size: 42px; min-height: 42px; }
+.calculator-container.scientific-mode .display-value.shrink-2 { font-size: 34px; min-height: 34px; }
+.calculator-container.scientific-mode .display-value.shrink-3 { font-size: 28px; min-height: 28px; }
+.calculator-container.scientific-mode .display-history { font-size: 18px; }
 
-.sci-func-btn:hover:not(:active) {
-    background: #5a5a5c;
-}
-
-.equals-btn {
-    background: #ff9500;
-    color: #fff;
-    font-weight: 600;
-    font-size: 20px;
-}
-
-.equals-btn:hover:not(:active) {
-    background: #ffb143;
-}
-
-.zero-btn {
-    grid-column: span 2;
-}
-
+/* ── 홈 인디케이터 ── */
 .home-indicator {
-    height: 28px;
+    height: 30px;
     background: #000;
     display: flex;
     justify-content: center;
     align-items: flex-end;
     padding-bottom: 8px;
+    flex-shrink: 0;
 }
 
 .home-indicator::after {
     content: '';
-    width: 140px;
-    height: 4px;
+    width: 134px;
+    height: 5px;
     background: #fff;
-    border-radius: 2px;
+    border-radius: 100px;
 }
 
-@media (max-width: 480px) {
+/* ── 가로 모드 전환 안내 ── */
+.rotate-hint {
+    display: none;
+}
+
+/* ── 반응형 ── */
+@media (max-width: 420px) {
+    body { padding: 0; }
     .phone-frame {
         width: 100%;
-        border-radius: 20px;
+        height: 100vh;
+        max-height: 100vh;
+        border-radius: 0;
+        box-shadow: none;
     }
-
-    .display-input {
-        font-size: 36px;
-    }
-
-    .btn {
-        padding: 14px;
-        font-size: 16px;
-    }
-
-    .status-bar {
-        padding: 10px 15px;
-    }
-
-    .calculator-container {
-        padding: 15px;
-        gap: 12px;
-    }
+    .notch { display: none; }
 }
 
-/* 다크 모드 - 기본값이므로 추가 스타일 불필요 */
+@media (max-height: 700px) {
+    .display-value { font-size: 56px; min-height: 56px; }
+    .buttons { gap: 8px; }
+    .btn { font-size: 24px; }
+    .btn.op { font-size: 28px; }
+}
+
+/* 스와이프 힌트 */
+.swipe-hint {
+    color: #636366;
+    font-size: 11px;
+    text-align: center;
+    padding: 4px 0 2px;
+    flex-shrink: 0;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.swipe-hint.visible {
+    opacity: 1;
+}
