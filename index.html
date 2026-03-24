@@ -1,112 +1,724 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+    <!-- Character Encoding & Viewport -->
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>계산기</title>
-    <link rel="stylesheet" href="styles.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+
+    <!-- SEO Meta Tags -->
+    <title>AI 캠퍼스 | 창의성과 최신 기술의 만남 - IT 솔루션</title>
+    <meta name="description" content="AI 캠퍼스는 웹 개발, 모바일 앱, UI/UX 디자인 서비스를 제공합니다. 150+ 팀 멤버, 2000+ 성공 사례로 99% 고객 만족도를 자랑합니다.">
+    <meta name="keywords" content="웹 개발, 모바일 앱 개발, UI/UX 디자인, IT 솔루션, 디지털 혁신, 기술 컨설팅">
+    <meta name="author" content="AI 캠퍼스">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="language" content="Korean">
+    <meta name="revisit-after" content="7 days">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://ai-campus.kr/">
+
+    <!-- Open Graph (Social Media) -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="AI 캠퍼스 | 창의성과 최신 기술의 만남">
+    <meta property="og:description" content="웹 개발, 모바일 앱, UI/UX 디자인으로 귀사의 아이디어를 현실로 만듭니다.">
+    <meta property="og:url" content="https://ai-campus.kr/">
+    <meta property="og:image" content="https://ai-campus.kr/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="ko_KR">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="AI 캠퍼스 | IT 솔루션">
+    <meta name="twitter:description" content="웹 개발, 모바일 앱, UI/UX 디자인 서비스">
+    <meta name="twitter:image" content="https://ai-campus.kr/og-image.jpg">
+
+    <!-- Additional SEO Meta Tags -->
+    <meta name="theme-color" content="#2563eb">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="AI 캠퍼스">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+
+    <!-- CSS -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --secondary: #1e293b;
+            --accent: #3b82f6;
+            --light-bg: #f8fafc;
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+            --border: #e2e8f0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: #ffffff;
+        }
+
+        /* Navigation */
+        nav {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .nav-brand {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-right: auto;
+        }
+
+        .nav-services {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-services a {
+            color: white;
+            text-decoration: none;
+            font-size: 0.95rem;
+            padding: 0.5rem 1rem;
+            border-radius: 0.375rem;
+            transition: background 0.3s;
+        }
+
+        .nav-services a:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-services span {
+            margin: 0 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-services {
+                gap: 1rem;
+            }
+            .nav-services span {
+                display: none;
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.9) 0%, rgba(30, 64, 175, 0.9) 100%),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/></pattern></defs><rect width="1200" height="600" fill="%232563eb"/><rect width="1200" height="600" fill="url(%23grid)"/></svg>');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 6rem 2rem;
+            text-align: center;
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero-label {
+            font-size: 0.875rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.75rem 2rem;
+            border-radius: 2rem;
+            border: none;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: white;
+            color: var(--primary);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-secondary {
+            border: 2px solid white;
+            color: white;
+            background: transparent;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding: 4rem 1.5rem;
+                min-height: 60vh;
+            }
+
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+        }
+
+        /* Stats Section */
+        .stats {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            padding: 4rem 2rem;
+        }
+
+        .stats-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-item p {
+            color: var(--text-light);
+            font-size: 1rem;
+        }
+
+        /* About Section */
+        .about {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+
+        .about-content h2 span {
+            color: var(--primary);
+        }
+
+        .about-content p {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .about-image {
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .about-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .about-content h2 {
+                font-size: 1.8rem;
+            }
+        }
+
+        /* Services Section */
+        .services {
+            background: white;
+            padding: 6rem 2rem;
+        }
+
+        .services-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-label {
+            color: var(--text-light);
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-title span {
+            color: var(--primary);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        .service-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(37, 99, 235, 0.1);
+            transform: translateY(-8px);
+        }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .service-card p {
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .service-link:hover {
+            gap: 1rem;
+        }
+
+        /* Process Section */
+        .process {
+            background: linear-gradient(135deg, var(--light-bg) 0%, white 100%);
+            padding: 6rem 2rem;
+        }
+
+        .process-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .process-step {
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 1rem;
+        }
+
+        .process-step h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .process-step p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+
+        /* Footer */
+        footer {
+            background: var(--secondary);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-content p {
+            margin-bottom: 0.5rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Utility Classes */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Accessibility */
+        a:focus, button:focus {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+
+        /* Loading Performance */
+        img {
+            loading: lazy;
+            max-width: 100%;
+            height: auto;
+        }
+    </style>
 </head>
 <body>
-    <div class="phone-frame">
-        <div class="status-bar">
-            <span class="time">9:41</span>
-            <div class="status-icons">
-                <span class="icon">📶</span>
-                <span class="icon">📡</span>
-                <span class="icon">🔋</span>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="nav-brand">AI 캠퍼스</div>
+            <div class="nav-services">
+                <a href="#website">웹 개발</a>
+                <span>✦</span>
+                <a href="#mobile">모바일 앱</a>
+                <span>✦</span>
+                <a href="#design">UI/UX 디자인</a>
             </div>
         </div>
+    </nav>
 
-        <div class="calculator-container">
-            <div class="mode-toggle">
-                <button class="mode-btn standard-btn active" data-mode="standard">표준</button>
-                <button class="mode-btn scientific-btn" data-mode="scientific">공학</button>
-            </div>
-
-            <div class="display">
-                <input type="text" id="display" class="display-input" readonly value="0">
-                <div class="display-secondary" id="history"></div>
-            </div>
-
-            <!-- 표준 계산기 -->
-            <div class="buttons standard-buttons" id="standard-buttons">
-                <button class="btn function-btn" data-func="clear">AC</button>
-                <button class="btn function-btn" data-func="toggle-sign">+/-</button>
-                <button class="btn function-btn" data-func="percent">%</button>
-                <button class="btn operator-btn" data-op="/">÷</button>
-
-                <button class="btn num-btn" data-num="7">7</button>
-                <button class="btn num-btn" data-num="8">8</button>
-                <button class="btn num-btn" data-num="9">9</button>
-                <button class="btn operator-btn" data-op="*">×</button>
-
-                <button class="btn num-btn" data-num="4">4</button>
-                <button class="btn num-btn" data-num="5">5</button>
-                <button class="btn num-btn" data-num="6">6</button>
-                <button class="btn operator-btn" data-op="-">-</button>
-
-                <button class="btn num-btn" data-num="1">1</button>
-                <button class="btn num-btn" data-num="2">2</button>
-                <button class="btn num-btn" data-num="3">3</button>
-                <button class="btn operator-btn" data-op="+">+</button>
-
-                <button class="btn num-btn zero-btn" data-num="0">0</button>
-                <button class="btn num-btn" data-num=".">.</button>
-                <button class="btn equals-btn" data-func="equals">=</button>
-            </div>
-
-            <!-- 공학용 계산기 -->
-            <div class="buttons scientific-buttons" id="scientific-buttons" style="display: none;">
-                <button class="btn function-btn" data-func="clear">C</button>
-                <button class="btn function-btn" data-func="backspace">⌫</button>
-                <button class="btn function-btn" data-func="toggle-sign">±</button>
-                <button class="btn operator-btn" data-op="/">÷</button>
-
-                <button class="btn sci-func-btn" data-func="sin">sin</button>
-                <button class="btn sci-func-btn" data-func="cos">cos</button>
-                <button class="btn sci-func-btn" data-func="tan">tan</button>
-                <button class="btn operator-btn" data-op="*">×</button>
-
-                <button class="btn sci-func-btn" data-func="asin">sin⁻¹</button>
-                <button class="btn sci-func-btn" data-func="acos">cos⁻¹</button>
-                <button class="btn sci-func-btn" data-func="atan">tan⁻¹</button>
-                <button class="btn operator-btn" data-op="-">-</button>
-
-                <button class="btn sci-func-btn" data-func="sqrt">√</button>
-                <button class="btn sci-func-btn" data-func="cbrt">∛</button>
-                <button class="btn sci-func-btn" data-func="pow">x^y</button>
-                <button class="btn operator-btn" data-op="+">+</button>
-
-                <button class="btn sci-func-btn" data-func="log">log</button>
-                <button class="btn sci-func-btn" data-func="ln">ln</button>
-                <button class="btn sci-func-btn" data-func="factorial">n!</button>
-                <button class="btn equals-btn" data-func="equals">=</button>
-
-                <button class="btn num-btn" data-num="7">7</button>
-                <button class="btn num-btn" data-num="8">8</button>
-                <button class="btn num-btn" data-num="9">9</button>
-                <button class="btn sci-func-btn" data-func="reciprocal">1/x</button>
-
-                <button class="btn num-btn" data-num="4">4</button>
-                <button class="btn num-btn" data-num="5">5</button>
-                <button class="btn num-btn" data-num="6">6</button>
-                <button class="btn sci-func-btn" data-func="pi">π</button>
-
-                <button class="btn num-btn" data-num="1">1</button>
-                <button class="btn num-btn" data-num="2">2</button>
-                <button class="btn num-btn" data-num="3">3</button>
-                <button class="btn sci-func-btn" data-func="e">e</button>
-
-                <button class="btn num-btn zero-btn" data-num="0">0</button>
-                <button class="btn num-btn" data-num=".">.</button>
-                <button class="btn sci-func-btn" data-func="exp">eˣ</button>
-                <button class="btn sci-func-btn" data-func="exp10">10ˣ</button>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <p class="hero-label">// Experience The Best IT Solutions</p>
+            <h1 class="hero-title">창의성과<br>최신 기술의 만남</h1>
+            <p class="hero-subtitle">우리는 아이디어를 현실로 만드는 완벽한 IT 솔루션을 제공합니다</p>
+            <div class="hero-buttons">
+                <a href="#services" class="btn btn-primary">더 알아보기 →</a>
+                <a href="#contact" class="btn btn-secondary">모든 서비스 보기</a>
             </div>
         </div>
+    </section>
 
-        <div class="home-indicator"></div>
-    </div>
+    <!-- About Section -->
+    <section class="about">
+        <div class="section-header">
+            <p class="section-label">// About Us</p>
+        </div>
+        <div class="about-container">
+            <div class="about-image">
+                <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" style="background: linear-gradient(135deg, #e0e7ff 0%, #dbeafe 100%);">
+                    <rect width="400" height="300" fill="url(#grad)"/>
+                    <defs>
+                        <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#e0e7ff;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#dbeafe;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    <text x="200" y="150" font-size="48" text-anchor="middle" fill="#2563eb">👥</text>
+                </svg>
+            </div>
+            <div class="about-content">
+                <h2>아이디어를 <span>디지털 현실</span>로<br>변환하기</h2>
+                <p>AI 캠퍼스는 혁신적인 IT 솔루션으로 귀사의 사업 목표를 달성하도록 도와드립니다. 경험 많은 팀과 최신 기술로 최고의 결과를 보장합니다.</p>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2rem;">
+                    <div>
+                        <h3 style="color: var(--primary); font-size: 2rem;">150+</h3>
+                        <p style="color: var(--text-light);">팀 멤버</p>
+                    </div>
+                    <div>
+                        <h3 style="color: var(--primary); font-size: 2rem;">2000+</h3>
+                        <p style="color: var(--text-light);">성공 사례</p>
+                    </div>
+                </div>
+                <div style="margin-top: 1.5rem;">
+                    <h3 style="color: var(--primary); font-size: 2rem;">99%</h3>
+                    <p style="color: var(--text-light);">고객 만족도</p>
+                </div>
+            </div>
+        </div>
+    </section>
 
-    <script src="script.js"></script>
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="services-container">
+            <div class="section-header">
+                <p class="section-label">// Our Services</p>
+                <h2 class="section-title">귀사의 비즈니스를<br><span>높이는 서비스</span></h2>
+            </div>
+            <div class="services-grid">
+                <div class="service-card" id="website">
+                    <div class="service-icon">💻</div>
+                    <h3>웹 개발</h3>
+                    <p>반응형 웹사이트 개발부터 복잡한 웹 애플리케이션까지 최신 기술로 구현합니다.</p>
+                    <a href="#" class="service-link">더 알아보기 →</a>
+                </div>
+                <div class="service-card" id="mobile">
+                    <div class="service-icon">📱</div>
+                    <h3>모바일 앱 개발</h3>
+                    <p>iOS와 Android 양쪽 플랫폼에서 완벽하게 동작하는 모바일 애플리케이션을 개발합니다.</p>
+                    <a href="#" class="service-link">더 알아보기 →</a>
+                </div>
+                <div class="service-card" id="design">
+                    <div class="service-icon">🎨</div>
+                    <h3>UI/UX 디자인</h3>
+                    <p>사용자 중심의 디자인으로 아름답고 직관적인 인터페이스를 만들어드립니다.</p>
+                    <a href="#" class="service-link">더 알아보기 →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process">
+        <div class="process-container">
+            <div class="section-header">
+                <p class="section-label">// Our Work Process</p>
+                <h2 class="section-title">검증된 <span>개발 프로세스</span></h2>
+            </div>
+            <div class="process-steps">
+                <div class="process-step">
+                    <div class="step-number">01</div>
+                    <h4>상담</h4>
+                    <p>귀사의 요구사항과 목표를 심층적으로 분석합니다.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">02</div>
+                    <h4>전략 수립</h4>
+                    <p>최적의 기술 전략과 로드맵을 수립합니다.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">03</div>
+                    <h4>개발 구현</h4>
+                    <p>최신 기술로 완벽하게 구현합니다.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">04</div>
+                    <h4>최종 결과</h4>
+                    <p>철저한 테스트와 배포로 성공을 보장합니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <h3>AI 캠퍼스</h3>
+            <p>© 2024 AI 캠퍼스. 모든 권리가 보호됩니다.</p>
+            <p>문의: info@ai-campus.kr | 전화: +82-2-XXXX-XXXX</p>
+        </div>
+    </footer>
+
+    <!-- Schema.org Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "AI 캠퍼스",
+        "url": "https://ai-campus.kr",
+        "logo": "https://ai-campus.kr/logo.png",
+        "description": "AI 캠퍼스는 웹 개발, 모바일 앱, UI/UX 디자인 서비스를 제공합니다.",
+        "sameAs": [
+            "https://www.facebook.com/ai-campus",
+            "https://www.instagram.com/ai-campus",
+            "https://www.linkedin.com/company/ai-campus"
+        ],
+        "contactPoint": {
+            "@type": "ContactPoint",
+            "contactType": "Customer Support",
+            "email": "info@ai-campus.kr",
+            "telephone": "+82-2-XXXX-XXXX"
+        },
+        "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "KR",
+            "addressLocality": "Seoul",
+            "streetAddress": "Your Address"
+        },
+        "foundingDate": "2020",
+        "numberOfEmployees": 150,
+        "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "4.9",
+            "ratingCount": 2000
+        }
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "홈",
+                "item": "https://ai-campus.kr"
+            },
+            {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "서비스",
+                "item": "https://ai-campus.kr#services"
+            },
+            {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "포트폴리오",
+                "item": "https://ai-campus.kr/portfolio"
+            }
+        ]
+    }
+    </script>
+
+    <!-- Performance Optimization Script -->
+    <script>
+        // Lazy loading for images and enhanced performance
+        if ('IntersectionObserver' in window) {
+            const imageObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+                        img.src = img.dataset.src || img.src;
+                        img.classList.remove('lazy');
+                        imageObserver.unobserve(img);
+                    }
+                });
+            });
+            document.querySelectorAll('img[data-src]').forEach(img => imageObserver.observe(img));
+        }
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
 </body>
 </html>
